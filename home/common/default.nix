@@ -77,7 +77,8 @@ in {
     pkgs.claude-code
     pkgs.code-cursor
 
-    pkgs.jetbrains.clion
+    # TODO(emi): disabled bcs CVE-2026-111497; see https://github.com/NixOS/nixpkgs/issues/590447
+    # pkgs.jetbrains.clion
 
     pkgs.krita
 
