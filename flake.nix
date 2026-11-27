@@ -76,7 +76,14 @@
         specialArgs = {inherit inputs outputs;};
         modules = [
           {
-            nixpkgs.overlays = [self.overlays.additions];
+            nixpkgs.overlays = [
+              self.overlays.additions
+              # NOTE(emi): check if this is still necessary on next update
+              #            youtubeSupport pulls in deno and the deno build breaks for some reason
+              (final: prev: {
+                yt-dlp = prev.yt-dlp.override { jsRuntime = final.nodejs; };
+              })
+            ];
           }
           stylix.nixosModules.stylix
 
@@ -106,6 +113,11 @@
           {
             nixpkgs.overlays = [
               self.overlays.additions
+              # NOTE(emi): check if this is still necessary on next update
+              #            youtubeSupport pulls in deno and the deno build breaks for some reason
+              (final: prev: {
+                yt-dlp = prev.yt-dlp.override { jsRuntime = final.nodejs; };
+              })
               # TODO(emi): remove this when stable pkgs get updated (causes build error with newer kernels)
               (final: prev: {
                 linuxPackages_latest = prev.linuxPackages_latest.extend (lfinal: lprev: {
