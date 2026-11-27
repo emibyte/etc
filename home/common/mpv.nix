@@ -1,6 +1,9 @@
-{...}: {
+{pkgs, ...}: {
   programs.mpv = {
     enable = true;
+    # NOTE(emi): check if this is still necessary on next update
+    #            youtubeSupport pulls in deno and the deno build breaks for some reason
+    # package = pkgs.mpv.override { youtubeSupport = false; };
     config = {
       profile = "high-quality";
       vo = "gpu-next";
