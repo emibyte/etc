@@ -83,7 +83,9 @@ in {
     pkgs.krita
 
     pkgs.discord
-    pkgs.vesktop
+    # TODO: drop once stable vesktop >= 1.6.8 (screenshare broken in 1.6.5)
+    inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.vesktop
+    # pkgs.vesktop
 
     # pkgs.spotify
     pkgs.vlc
