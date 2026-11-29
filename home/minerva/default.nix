@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
   imports = [
     ./librewolf.nix
     ./chromium.nix
@@ -16,6 +20,6 @@
     pkgs.pokemmo-installer
 
     pkgs.r2modman
-    pkgs.gale
+    inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.gale
   ];
 }
