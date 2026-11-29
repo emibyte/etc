@@ -16,5 +16,6 @@
     pkgs.pokemmo-installer
 
     pkgs.r2modman
+    pkgs.gale
   ];
 }
