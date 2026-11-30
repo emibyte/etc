@@ -38,7 +38,8 @@
 
 (use-package ef-themes
   :config
-  (load-theme 'ef-duo-dark t nil))
+  (opal/switch-to-custom-catppuccin-theme))
+;; (load-theme 'ef-duo-dark t nil))
 ;; (load-theme 'doom-horizon t nil))
 ;; (load-theme (opal/pick-random-ef-dark-theme) t nil))
 
