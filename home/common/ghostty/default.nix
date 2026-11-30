@@ -1,4 +1,4 @@
-{...}: {
+{lib, ...}: {
   xdg.configFile."ghostty/cursor-warp.glsl".text =
     builtins.readFile ./cursor-warp.glsl;
 
@@ -12,6 +12,7 @@
       font-size = 13.5;
       # theme = "ef-dark";
       # theme = "catppuccin-mocha";
+      background = lib.mkForce "000000";
       cursor-style = "block";
       shell-integration-features = "no-cursor";
       gtk-single-instance = true;
