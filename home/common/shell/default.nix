@@ -34,32 +34,103 @@
       enable = true;
       enableZshIntegration = true;
       enableBashIntegration = true;
-      settings = fromTOML (builtins.readFile ./starship.toml);
-      # settings = {
-      #   format = lib.concatStrings [
-      #     "$all"
-      #   ];
-      #   username = {
-      #     show_always = true;
-      #     format = "[e](bold #FF3D00)[m](bold #FFEA00)[i](bold #00E676)[l](bold #00B0FF)[y](bold #6200EA)::";
-      #   };
-      #   hostname = {
-      #     ssh_only = false;
-      #     format = "[$ssh_symbol$hostname]($style): ";
-      #     style = "bold #335BFF";
-      #   };
-      #   character = {
-      #     success_symbol = "[λ](bold #ff8bc1)";
-      #     error_symbol = "[λ](bold red)";
-      #     # success_symbol = "[➜](bold green)";
-      #     # error_symbol = "[➜](bold red)";
-      #   };
+      settings = {
+        add_newline = false;
+        format = lib.strings.concatStrings [
+          "[╭╴](238)$os"
+          "$all[╰─󰁔](237) "
+        ];
 
-      #   nix_shell = {
-      #     format = "[$symbol $state]($style) ";
-      #     symbol = "❄️";
-      #   };
-      # };
+        character.disabled = true;
+        battery.disabled = true;
+
+        os = {
+          disabled = false;
+          style = "bold white";
+          format = "[$symbol]($style)";
+
+          symbols = {
+            NixOS = " ";
+            Arch = " ";
+            Artix = " ";
+            Debian = " ";
+            Fedora = " ";
+            Raspbian = " ";
+            Gentoo = " ";
+            Mint = " ";
+            Alpine = " ";
+            Linux = " ";
+            Windows = " ";
+          };
+        };
+
+        container = { format = "[󰏖]($style)"; };
+        python = { format = "[]($style)"; };
+        nodejs = { format = "[]($style)"; };
+        lua = { format = "[󰢱 ]($style) "; };
+        rust = { format = "[]($style)"; };
+        java = { format = "[ ]($style) "; };
+        c = { format = "[ ]($style) "; };
+        golang = { format = "[]($style)"; };
+        docker_context = { format = "[ ]($style) "; };
+        nix_shell = { format = "[ ]($style)"; };
+
+        username = {
+          style_user = "white";
+          style_root = "black";
+          format = "[$user]($style) ";
+          show_always = true;
+        };
+
+        directory = {
+          truncation_length = 3;
+          truncation_symbol = "…/";
+          home_symbol = "󰋞 ";
+          read_only_style = "#ff005f";
+          read_only = "  ";
+          format = "at [$path]($style)[$read_only]($read_only_style) ";
+
+          substitutions = {
+            "󰋞 /Documents" = "󰈙 ";
+            "󰋞 /notes" = "󰈙 ";
+
+            "󰋞 /Downloads" = " ";
+            "󰋞 /downloads" = " ";
+
+            "󰋞 /Music" = " ";
+            "󰋞 /Pictures" = " ";
+            "󰋞 /Videos" = " ";
+
+            "󰋞 /src" = "󱌢 ";
+            "󰋞 /stdy" = "󰑴 ";
+            "󰋞 /.config" = " ";
+          };
+        };
+
+        git_branch = {
+          symbol = "󰊢 ";
+          format = "on [$symbol$branch]($style)";
+          truncation_length = 4;
+          truncation_symbol = "…/";
+          style = "bold green";
+        };
+
+        git_status = {
+          format = "[\\($all_status$ahead_behind\\)]($style) ";
+          style = "bold green";
+          conflicted = "🏳";
+          up_to_date = " ";
+          untracked = " ";
+          ahead = "⇡\${count}";
+          diverged = "⇕⇡\${ahead_count}⇣\${behind_count}";
+          behind = "⇣\${count}";
+          stashed = "󰏗 ";
+          modified = " ";
+          staged = "[++\\($count\\)](green)";
+          renamed = "󰖷 ";
+          deleted = " ";
+        };
+      };
     };
 
     direnv = {
