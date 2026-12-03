@@ -71,8 +71,7 @@
   (evil-define-key 'normal 'global "K" #'eldoc-box-help-at-point)
   (with-eval-after-load 'eglot
     (evil-define-key 'normal eglot-mode-map "K" #'eldoc-box-help-at-point))
-  (opal/update-eldoc-box-border)
-  )
+  (opal/update-eldoc-box-border))
 
 
 (provide 'opal-eglot)
