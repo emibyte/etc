@@ -12,41 +12,41 @@
 (setcar native-comp-eln-load-path eln-cache-path) ;; eln-cache in .cache dir instead of inside config
 
 (setq
-  gc-cons-threshold (* 1024 1024 128)
-  gc-cons-percentage 1.0)
+ gc-cons-threshold (* 1024 1024 128)
+ gc-cons-percentage 1.0)
 
 (add-to-list 'default-frame-alist '(fullscreen . maximized))
 (global-set-key (kbd "<escape>") 'keyboard-escape-quit) ;; literally doesn't do anything and idk why :c
 ;; (setq inhibit-startup-echo-area-message "emily")
 
 (setq-default
-  indent-tabs-mode nil ;; default to indenting with spaces
-  bidi-display-reordering nil
-  cursor-in-non-selected-windows nil)
+ indent-tabs-mode nil ;; default to indenting with spaces
+ bidi-display-reordering nil
+ cursor-in-non-selected-windows nil)
 
 (setq
-  custom-file "/dev/null"                          ;; Don't save customizations, just delete them
-  shell-file-name "/run/current-system/sw/bin/zsh" ;; zsh location on nixos
-  ;; initial-major-mode 'eshell-mode
-  make-backup-files nil
-  visible-cursor nil
-  make-backup-files nil                  ;; Don't pollute folders with backups
-  auto-save-default nil                  ;; Don't auto-save
-  confirm-kill-emacs 'y-or-n-p           ;; Ask before exiting Emacs
-  initial-scratch-message nil            ;; Don't print a bunch of text in scratch buffer
-  inhibit-startup-message t              ;; Don't show the default emacs splash screen
-  sentence-end-double-space nil
+ custom-file "/dev/null"                          ;; Don't save customizations, just delete them
+ shell-file-name "/run/current-system/sw/bin/zsh" ;; zsh location on nixos
+ ;; initial-major-mode 'eshell-mode
+ make-backup-files nil
+ visible-cursor nil
+ make-backup-files nil                  ;; Don't pollute folders with backups
+ auto-save-default nil                  ;; Don't auto-save
+ confirm-kill-emacs 'y-or-n-p           ;; Ask before exiting Emacs
+ initial-scratch-message nil            ;; Don't print a bunch of text in scratch buffer
+ inhibit-startup-message t              ;; Don't show the default emacs splash screen
+ sentence-end-double-space nil
 
-  auto-revert-interval 1                 ;; Refresh buffers fast
-  auto-revert-verbose          nil       ;; Don't notify me about reverts
-  global-auto-revert-non-file-buffers t  ;; Revert Dired and other buffers
-  echo-keystrokes              0.1       ;; Show keystrokes fast
-  frame-inhibit-implied-resize 1         ;; Don't resize frame implicitly
-  sentence-end-double-space    nil       ;; No double spaces
-  recentf-max-saved-items      1000      ;; Show more recent files
-  use-short-answers            t         ;; 'y'/'n' instead of 'yes'/'no' etc.
-  save-interprogram-paste-before-kill t  ;; Save copies between programs
-  history-length               25)        ;; Only save the last 25 minibuffer prompts
+ auto-revert-interval 1                 ;; Refresh buffers fast
+ auto-revert-verbose          nil       ;; Don't notify me about reverts
+ global-auto-revert-non-file-buffers t  ;; Revert Dired and other buffers
+ echo-keystrokes              0.1       ;; Show keystrokes fast
+ frame-inhibit-implied-resize 1         ;; Don't resize frame implicitly
+ sentence-end-double-space    nil       ;; No double spaces
+ recentf-max-saved-items      1000      ;; Show more recent files
+ use-short-answers            t         ;; 'y'/'n' instead of 'yes'/'no' etc.
+ save-interprogram-paste-before-kill t  ;; Save copies between programs
+ history-length               25)        ;; Only save the last 25 minibuffer prompts
 
 (setq-default tab-width 4)               ;; Smaller tabs
 
