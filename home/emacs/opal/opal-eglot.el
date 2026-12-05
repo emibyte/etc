@@ -20,6 +20,7 @@
   (eglot-autoshutdown t)       ;; Shutdown unused servers.
   (eglot-report-progress nil)  ;; Disable LSP server logs (Don't show lsp messages at the bottom, java)
   (eglot-inlay-hints-mode t)   ;; Inlay hints for now
+  (setq eglot-code-action-indications nil)
   ;; Manual lsp servers
   ;;:config
   ;;(add-to-list 'eglot-server-programs
