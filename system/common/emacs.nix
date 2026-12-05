@@ -62,6 +62,7 @@ in {
             grammars.tree-sitter-json
             grammars.tree-sitter-javascript
             grammars.tree-sitter-typescript
+            grammars.tree-sitter-jsdoc
             grammars.tree-sitter-tsx
             grammars.tree-sitter-vue
             grammars.tree-sitter-python
@@ -137,13 +138,13 @@ in {
     imagemagick # for image-dired
     zstd # for undo-fu-session/undo-tree compression
 
-    (aspellWithDicts (ds: with ds; [de en en-computers en-science]))
+    (aspellWithDicts (ds: with ds; [de en]))
 
     editorconfig-core-c # per-project style config
 
     sqlite
 
-    texlive.combined.scheme-medium
+    texliveSmall
   ];
 
   services.emacs.enable = true;
