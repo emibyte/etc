@@ -64,16 +64,16 @@
           };
         };
 
-        container = { format = "[󰏖]($style)"; };
-        python = { format = "[]($style)"; };
-        nodejs = { format = "[]($style)"; };
-        lua = { format = "[󰢱 ]($style) "; };
-        rust = { format = "[]($style)"; };
-        java = { format = "[ ]($style) "; };
-        c = { format = "[ ]($style) "; };
-        golang = { format = "[]($style)"; };
-        docker_context = { format = "[ ]($style) "; };
-        nix_shell = { format = "[ ]($style)"; };
+        container = {format = "[󰏖]($style)";};
+        python = {format = "[]($style)";};
+        nodejs = {format = "[]($style)";};
+        lua = {format = "[󰢱 ]($style) ";};
+        rust = {format = "[]($style)";};
+        java = {format = "[ ]($style) ";};
+        c = {format = "[ ]($style) ";};
+        golang = {format = "[]($style)";};
+        docker_context = {format = "[ ]($style) ";};
+        nix_shell = {format = "[ ]($style)";};
 
         username = {
           style_user = "white";
