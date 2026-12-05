@@ -17,8 +17,6 @@
     pkgs.nvtopPackages.full
     pkgs.deadlock-mod-manager
 
-    pkgs.pokemmo-installer
-
     pkgs.r2modman
     inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.gale
   ];
