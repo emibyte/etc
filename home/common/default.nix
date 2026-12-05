@@ -39,7 +39,6 @@ in {
     # ./obs.nix
     ./xdg.nix
     ./spicetify.nix
-    ./floorp.nix
     ./stylix.nix
     ./mangohud.nix
   ];
