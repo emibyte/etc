@@ -4,6 +4,7 @@
   ...
 }: {
   programs = {
+    # TODO(emi): factor this out into different files
     # configuration only, setting it as login shell has
     # to happen on system level (configuration.nix)
     zsh = {
@@ -146,6 +147,21 @@
       enable = true;
       enableZshIntegration = true;
       enableBashIntegration = true;
+    };
+
+    eza = {
+      enable = true;
+      icons = "auto";
+
+      enableZshIntegration = true;
+      enableBashIntegration = true;
+
+      extraOptions = [
+        "--header"
+        "--group"
+        "--group-directories-first"
+        "--long"
+      ];
     };
   };
 }
