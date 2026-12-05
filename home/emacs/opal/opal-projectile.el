@@ -6,12 +6,14 @@
 
 (use-package projectile
   :diminish projectile-mode
-  :config (projectile-mode)
+  :config
+  (setq projectile-enable-frecency nil)
+  (projectile-mode)
   :init
   (when (and (file-directory-p "~/src/")
              (file-directory-p "~/etc/"))
     (setq projectile-project-search-path '("~/src/" "~/etc/")))
-;;  (setq projectile-switch-project-action #'projectile-dired)
+  ;;  (setq projectile-switch-project-action #'projectile-dired)
   )
 
 (evil-define-key 'normal 'global (kbd "<leader>p") 'projectile-command-map)
