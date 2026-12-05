@@ -42,7 +42,8 @@
   ];
   boot.kernelModules = ["coretemp"];
   boot.initrd.kernelModules = ["xhci_pci" "usbhid"];
-  boot.initrd.systemd.enable = true;
+  # NOTE(emi): since 26.11 no effect anymore
+  # boot.initrd.systemd.enable = true;
 
   boot.supportedFilesystems = ["ntfs"];
   fileSystems."/run/media/emily/Seagate Portable Drive" = {
