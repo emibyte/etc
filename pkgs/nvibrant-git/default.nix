@@ -8,8 +8,8 @@
   openGpu = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "open-gpu-kernel-modules";
-    rev = "595.71.05";
-    hash = "sha256-Lfz71QWKM6x/jD2B22SWpUi7/og30HRlXg1kL3EWzEw=";
+    rev = "620.73.04";
+    hash = "sha256-+GPU2bXC/QWZTt0eH3dTvI0bMAta1GCdU2WFI4E4LWE=";
   };
 in
   stdenv.mkDerivation (finalAttrs: {
