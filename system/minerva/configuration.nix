@@ -22,6 +22,8 @@
     extraPackages = with pkgs; [nvidia-vaapi-driver libva-utils];
   };
 
+  hardware.opentabletdriver.enable = true;
+
   # python uv stuff
   # https://nixos.wiki/wiki/Python#uv
   environment.variables.UV_PYTHON_DOWNLOADS = "never";
