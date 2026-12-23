@@ -20,7 +20,7 @@
     settings.general.inhibit_screensaver = 0;
   };
 
-  hardware.xone.enable = true;
+  hardware.xone.enable = false;
 
   programs.gpu-screen-recorder.enable = true;
 }
